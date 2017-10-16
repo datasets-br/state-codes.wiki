@@ -53,12 +53,9 @@ CREATE or replace FUNCTION int4ranges_to_csvranges(
 $f$ LANGUAGE SQL IMMUTABLE;
 
 CREATE or replace FUNCTION row_of_cep(p_cep int4) RETURNS tmpcsv_br_state_codes AS $f$
-   SELECT subdivision,name_prefix,name,id,idIBGE,wdId,lexLabel,creation,extinction,
-          category,timeZone,utcOffset,utcOffset_DST,postalCode_ranges,notes  
-   FROM (
-     SELECT *, unnest(csvranges_to_int4ranges(postalcode_ranges)) as r FROM vw_state_codes
-   ) t WHERE $1 <@ r
+       SELECT  v.*   
+       FROM tmpcsv_br_state_codes v, unnest(csvranges_to_int4ranges(postalcode_ranges)) t(r) 
+       WHERE $1 <@ r
 $f$ LANGUAGE SQL IMMUTABLE;
 ```
-Checking state of the CEP 04569-010: `SELECT subdivision FROM row_of_cep(04569010)`
-... For a better solution see https://stackoverflow.com/q/46777151/287948
+Checking state of the CEP 04569-010: `SELECT subdivision FROM row_of_cep(04569010)` (SP).
