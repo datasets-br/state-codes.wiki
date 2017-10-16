@@ -30,4 +30,4 @@ CREATE or replace FUNCTION row_of_cep(p_cep int4) RETURNS tmpcsv_br_state_codes 
 $f$ LANGUAGE SQL IMMUTABLE;
 ```
 Checking state of the CEP 04569-010: `SELECT subdivision FROM row_of_cep(04569010)`
-
+... For a better solution see https://stackoverflow.com/q/46777151/287948
