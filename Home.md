@@ -1,5 +1,8 @@
 Welcome to the state-codes wiki!
 
+Para tornar a sua vida mais fácil com CSV, use CSVkit, http://csvkit.rtfd.org/
+
+
 LEMBRETE
 
 * Dataset para cidades ... e abreviações, já usando http://www.cidades.registro.nic.br/
