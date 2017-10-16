@@ -16,16 +16,11 @@ CREATE or replace FUNCTION int4ranges_to_csvranges(
    SELECT translate($1::text,',{}"',' ');
 $f$ LANGUAGE SQL IMMUTABLE;
 
-CREATE VIEW vw_state_codes AS 
-  SELECT *, csvranges_to_int4ranges(postalcode_ranges) as postalcode_intranges 
-  FROM tmpcsv_br_state_codes
-;
-
 CREATE or replace FUNCTION row_of_cep(p_cep int4) RETURNS tmpcsv_br_state_codes AS $f$
    SELECT subdivision,name_prefix,name,id,idIBGE,wdId,lexLabel,creation,extinction,
           category,timeZone,utcOffset,utcOffset_DST,postalCode_ranges,notes  
    FROM (
-     SELECT *, unnest(postalcode_intranges) as r FROM vw_state_codes
+     SELECT *, unnest(csvranges_to_int4ranges(postalcode_ranges)) as r FROM vw_state_codes
    ) t WHERE $1 <@ r
 $f$ LANGUAGE SQL IMMUTABLE;
 ```
