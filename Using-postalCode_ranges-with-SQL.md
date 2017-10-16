@@ -52,9 +52,10 @@ CREATE or replace FUNCTION int4ranges_to_csvranges(
    SELECT translate($1::text,',{}"',' ');
 $f$ LANGUAGE SQL IMMUTABLE;
 
-CREATE or replace FUNCTION row_of_cep(p_cep int4) RETURNS tmpcsv_br_state_codes AS $f$
+CREATE FUNCTION row_of_cep(p_cep int4) RETURNS tmpcsv_br_state_codes AS $f$
        SELECT  v.*   
-       FROM tmpcsv_br_state_codes v, unnest(csvranges_to_int4ranges(postalcode_ranges)) t(r) 
+       FROM tmpcsv_br_state_codes v, 
+            unnest(csvranges_to_int4ranges(postalcode_ranges)) t(r) 
        WHERE $1 <@ r
 $f$ LANGUAGE SQL IMMUTABLE;
 ```
