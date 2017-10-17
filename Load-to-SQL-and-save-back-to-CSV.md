@@ -51,4 +51,7 @@ psql -h remotehost -d remote_mydb -U myuser -c \
 ```
 
 ## SAVE
-...
+Exemplo:
+```sql
+COPY (select * from tmpvw_ibge_municipios) TO '/tmp/test_ibge.csv' CSV HEADER
+```
