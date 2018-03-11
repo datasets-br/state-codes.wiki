@@ -1,3 +1,6 @@
+See new *folder  structure recommendation* at https://frictionlessdata.io/field-guide/visible-findable-shareable-data/
+
+-----
 
 Para tornar a sua vida mais fácil com CSV, use CSVkit, http://csvkit.rtfd.org/
 
