@@ -1,4 +1,4 @@
-Using SP (`wdId` [Q174](https://www.wikidata.org/wiki/Q174)) as example.
+Using SP (`wdId`=[Q174](https://www.wikidata.org/wiki/Q174) at [`br-state-codes`](https://github.com/datasets-br/state-codes/blob/master/data/br-state-codes.csv)) as example.
 
 ## Link to the OSM map
 When starting from WdId , you can directly use Wikidata JSON,  [Wikidata dump JSON](https://raw.githubusercontent.com/datasets-br/state-codes/master/data/dump_wikidata/SP.json), the OSM relation ID is the claim `P402`, and its value must be used with `https://www.openstreetmap.org/relation/{value}` that is [298204](https://www.openstreetmap.org/relation/298204) in this case.
