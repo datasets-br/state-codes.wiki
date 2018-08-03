@@ -1,3 +1,5 @@
+URGENT: use https://www.iso.org/obp/ui/#iso:code:3166:BR  as the main reference! and check date (2015 of TO).
+
 See new *folder  structure recommendation* at https://frictionlessdata.io/field-guide/visible-findable-shareable-data/
 
 -----
