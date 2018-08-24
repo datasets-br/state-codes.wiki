@@ -19,6 +19,8 @@ wget -O /tmp/br_state_codes.csv -c https://raw.githubusercontent.com/datasets-br
 ```
 
 ```sql
+          CREATE EXTENSION file_fdw;
+
 	  DROP FOREIGN TABLE IF EXISTS tmpcsv_br_state_codes CASCADE;
 	  CREATE FOREIGN TABLE tmpcsv_br_state_codes (
 		subdivision text,
