@@ -15,7 +15,7 @@ csvsql --db postgresql:///database --insert br-state-codes.csv
 See code generator as [pack2sql](https://github.com/okfn-brasil/lexml-vocabulary/blob/master/src/pack2sql.php), it generates the `sh` and SQL scripts, something as 
 
 ```sh
-wget -O /tmp/br_state_codes.csv -c https://raw.githubusercontent.com/datasets-br/state-codes/master/data/br-state-codes.csv
+wget -O /tmp/br-state-codes.csv -c https://raw.githubusercontent.com/datasets-br/state-codes/master/data/br-state-codes.csv
 ```
 
 ```sql
@@ -41,11 +41,34 @@ wget -O /tmp/br_state_codes.csv -c https://raw.githubusercontent.com/datasets-br
 		"postalCode_ranges" text,
 		notes text
 	  ) SERVER files OPTIONS ( 
-	     filename '/tmp/br_state_codes.csv', 
+	     filename '/tmp/br-state-codes.csv', -- windows transforma '-' em '_'?
 	     format 'csv', 
 	     header 'true'
 	  );
 ```
+
+REGIONS:
+```sh
+wget -O /tmp/br-region-codes.csv -c https://raw.githubusercontent.com/datasets-br/state-codes/master/data/br-region-codes.csv
+```
+```sql
+	  DROP FOREIGN TABLE IF EXISTS tmpcsv_br_region_codes CASCADE;
+	  CREATE FOREIGN TABLE tmpcsv_br_region_codes (
+		region text,
+		"wdId" text,
+		name text,
+		fullname text,
+		creation integer,
+		extinction integer,
+		"postalCode_ranges" text,
+		notes text
+	  ) SERVER files OPTIONS ( 
+	     filename '/tmp/br-region-codes.csv', 
+	     format 'csv', 
+	     header 'true'
+	  );
+```
+
 
 ### Relative-path copy
 After create a table from the header and inferred datatypes as a table `t`, 
