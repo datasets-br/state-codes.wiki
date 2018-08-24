@@ -25,19 +25,20 @@ wget -O /tmp/br_state_codes.csv -c https://raw.githubusercontent.com/datasets-br
 	  DROP FOREIGN TABLE IF EXISTS tmpcsv_br_state_codes CASCADE;
 	  CREATE FOREIGN TABLE tmpcsv_br_state_codes (
 		subdivision text,
+		region text,
 		name_prefix text,
 		name text,
 		id integer,
-		idibge text,
-		wdid text,
-		lexlabel text,
+		"idIBGE" text,
+		"wdId" text,
+		"lexLabel" text,
 		creation integer,
 		extinction integer,
 		category text,
-		timezone text,
-		utcoffset integer,
-		utcoffset_dst integer,
-		postalcode_ranges text,
+		"timeZone" text,
+		"utcOffset" integer,
+		"utcOffset_DST" integer,
+		"postalCode_ranges" text,
 		notes text
 	  ) SERVER files OPTIONS ( 
 	     filename '/tmp/br_state_codes.csv', 
