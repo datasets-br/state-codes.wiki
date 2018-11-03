@@ -35,10 +35,20 @@ wget -O /tmp/br-state-codes.csv -c https://raw.githubusercontent.com/datasets-br
 		creation integer,
 		extinction integer,
 		category text,
+
+,,,postalCode_ranges,,notes
+
 		"timeZone" text,
 		"utcOffset" integer,
 		"utcOffset_DST" integer,
 		"postalCode_ranges" text,
+		km2 int,
+		borders text,
+		centroid_geohash text,
+		utm_zones text,
+		bounds_geohash text,
+		bounds_lat text,
+		bounds_long text,
 		notes text
 	  ) SERVER files OPTIONS ( 
 	     filename '/tmp/br-state-codes.csv', -- windows transforma '-' em '_'?
