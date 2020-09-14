@@ -35,9 +35,6 @@ wget -O /tmp/br-state-codes.csv -c https://raw.githubusercontent.com/datasets-br
 		creation integer,
 		extinction integer,
 		category text,
-
-,,,postalCode_ranges,,notes
-
 		"timeZone" text,
 		"utcOffset" integer,
 		"utcOffset_DST" integer,
