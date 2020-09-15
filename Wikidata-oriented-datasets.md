@@ -49,4 +49,32 @@ CREATE VIEW vw_state_codes_wikidata_osmid  AS
       (jcontent->'claims'->'P1585'->0->>'value')::bigint AS local_id
   FROM vw_state_codes_wikidata_json
 ;
+
+INSERT INTO optim.jurisdiction
+WITH t AS (
+   SELECT
+    COALESCE(w.osm_id::bigint,-76*10000000 -ibge_id::bigint) AS osm_id,
+    76         AS jurisd_base_id,
+    ibge_id    AS jurisd_local_id,
+    c.name,
+    c.state    AS parent_abbrev,
+    c.abbrev3  AS abbrev,
+    c.wikidata_id, c.lexlabel, c.isolabel_ext, c.ddd, c.info
+  FROM ingest.city c
+       LEFT JOIN cache_wikidata_city w ON 'Q'||c.wikidata_id=w.wikidata_id AND w.local_id::int=ibge_id
+  UNION
+  SELECT w.osm_id,       76  AS jurisd_base_id,     s."idIBGE"::bigint    AS jurisd_local_id,
+       s.name,         'BR' AS parent_abbrev,     s.subdivision AS abbrev,
+       replace(w.wikidata_id,'Q','')::bigint,  s."lexLabel" AS lexlabel,  'BR-'||s.subdivision AS isolabel_ext,
+       null as ddd,    json_build_object(
+  'region',s.region, 'name_prefix',s.name_prefix, 'id',s.id, 'creation',s.creation, 'extinction',s.extinction,
+  'timeZone',s.timeZone, 'category',s.category, 'utcOffset',s.utcOffset,  'utcOffset_DST',s.utcOffset_DST, 
+   'postalCode_ranges',s.postalCode_ranges,  'km2',s.km2,  'utm_zones',s.utm_zones,  'borders',s.borders,  'notes',s.notes
+) as info
+  FROM tmpcsv_br_state_codes s INNER JOIN vw_state_codes_wikidata_osmid w
+     ON w.wikidata_id=s."wdId"
+  WHERE w.osm_id is not null
+ ) SELECT * FROM t ORDER BY 2,3
+;
+
 ```
