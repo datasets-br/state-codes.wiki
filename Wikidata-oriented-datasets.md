@@ -28,8 +28,6 @@ Ver [[Load to SQL and save back to CSV]] para obter `tmpcsv_br_state_codes`. Ver
 
 Os dados Wikidata estão listados por UF,  por exemplo  `/opt/gits/state-codes/data/dump_wikidata/GO.json`.
 
-
-
 ```sql
 CREATE or replace VIEW vw_state_codes_wikidata_json AS
   WITH t3 AS (
@@ -43,17 +41,12 @@ CREATE or replace VIEW vw_state_codes_wikidata_json AS
   SELECT statename, fname,
          to_jsonb( pg_stat_file(f2) ) || jsonb_build_object('fpath',fpath) fmeta,
          pg_read_file(f2,true)::jsonb as jcontent
-  FROM  ( SELECT *, fpath ||'/'|| fname as f2 FROM t3 ) t4
+  FROM  ( SELECT *, fpath ||'/'|| fname as f2 FROM t3 ) t4a
 ;
-CREATE TABLE cache_wikidata_state AS
-??
-  SELECT cityname, fname, jcontent->>'id' AS wikidata_id, 
-      (jcontent->'claims'->'P402'->0->>'value')::bigint AS osm_id, 
+CREATE VIEW vw_state_codes_wikidata_osmid  AS
+  SELECT statename, jcontent->>'id' AS wikidata_id,
+      (jcontent->'claims'->'P402'->0->>'value')::bigint AS osm_id,
       (jcontent->'claims'->'P1585'->0->>'value')::bigint AS local_id
-  FROM ingest.wikidatafolder_input_files()
+  FROM vw_state_codes_wikidata_json
 ;
 ```
-
-
-
-
